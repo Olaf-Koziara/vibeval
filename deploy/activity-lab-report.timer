@@ -1,0 +1,9 @@
+[Unit]
+Description=Activity-Lab Daily Report Timer (22:00 Europe/Warsaw)
+
+[Timer]
+OnCalendar=*-*-* 22:00:00 Europe/Warsaw
+Persistent=true
+
+[Install]
+WantedBy=timers.target

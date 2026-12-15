@@ -1,0 +1,12 @@
+{
+  "id": "session-1797294335883",
+  "startedAt": "2026-12-15T00:25:35.883Z",
+  "cwd": "/Users/olaf/Documents/repos/activity-lab",
+  "context": {},
+  "metrics": {
+    "edits": 1,
+    "commands": 0,
+    "tasks": 0,
+    "errors": 0
+  }
+}

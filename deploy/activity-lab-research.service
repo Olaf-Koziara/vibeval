@@ -1,0 +1,13 @@
+[Unit]
+Description=Activity-Lab Research Analysis & Hypotheses (22:30)
+After=network.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/ubuntu/activity-lab
+EnvironmentFile=-/home/ubuntu/activity-lab/.env
+ExecStart=/home/ubuntu/activity-lab/.venv/bin/python3 -m activity_lab.research
+# Bramka jakości: oceń nową notatkę; wynik < progu oznacza usługę jako failed (widać w systemctl --failed)
+ExecStartPost=/home/ubuntu/activity-lab/.venv/bin/python3 -m activity_lab.evals --latest --retain
+StandardOutput=journal
+StandardError=journal

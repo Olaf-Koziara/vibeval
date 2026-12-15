@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key><string>com.olaf.activity-lab.report</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>/Users/olaf/harness2/activity-lab/mac/run.sh</string>
+        <string>report</string>
+        <string>--save</string>
+    </array>
+    <key>StartCalendarInterval</key><dict><key>Hour</key><integer>22</integer><key>Minute</key><integer>0</integer></dict>
+    <key>StandardOutPath</key><string>/Users/olaf/.local/share/activity-lab/logs/report.log</string>
+    <key>StandardErrorPath</key><string>/Users/olaf/.local/share/activity-lab/logs/report.err</string>
+</dict>
+</plist>

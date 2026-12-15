@@ -1,0 +1,12 @@
+[Unit]
+Description=Activity-Lab Ingest Service
+After=network.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/ubuntu/activity-lab
+Environment=HOME=/home/ubuntu
+EnvironmentFile=-/home/ubuntu/activity-lab/.env
+ExecStart=/home/ubuntu/activity-lab/.venv/bin/python3 -m activity_lab.ingest
+StandardOutput=journal
+StandardError=journal

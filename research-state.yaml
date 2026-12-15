@@ -1,0 +1,54 @@
+# Stan badań — hipotezy makro (H1-H5) oraz ciągły proaktywny research innowacji
+
+hypotezy:
+  H1:
+    opis: "Przełączanie kontekstu (wysokie switches_per_hour) skraca bloki głębokiej pracy (deep_blocks)."
+    metryki: [switches_per_hour, deep_blocks]
+    typ: EXPLORATORY
+  H2:
+    opis: "Czekanie na agentów (agent_wait_minutes) to znaczący, zagospodarowywalny czas."
+    metryki: [agent_wait_minutes, active_minutes]
+    typ: EXPLORATORY
+  H3:
+    opis: "Pętle wyszukiwania (search_loops) wskazują braki w wiedzy/narzędziach."
+    metryki: [search_loops, category_share]
+    typ: EXPLORATORY
+  H4:
+    opis: "Powtarzalne polecenia (repeat_commands) to kandydaci do automatyzacji."
+    metryki: [repeat_commands]
+    typ: EXPLORATORY
+  H5:
+    opis: "Tarcie w sesjach omp (omp_friction) koreluje z konfiguracją natywną omp (zwijanie w read, enforceSeenLines), konfliktami narzędzi (np. bash w rolach doradczych) oraz blokadami uprawnień TCC."
+    metryki: [omp_friction, category_share]
+    typ: EXPLORATORY
+
+status: aktywny-research-ciagly
+bramka_makro_hipotez: "≥7 dni z active_minutes ≥ 60 dla ostatecznej konkluzji statystycznej H1-H5"
+proaktywny_research_workflow:
+  tryb: ciagly
+  interwal: "dzienny (raport 22:00, brief 08:30) oraz na zadanie w CLI (al discover)"
+  zrodla_sieciowe: "OmniRoute /v1/search + web search + GitHub"
+  cel: "Aktywne proponowanie najnowszych rozwiazan, narzedzi i workflow bez sztucznego opoznienia"
+
+# Karta projektu „Auto evaluator brain” (AEB) scalona z activity-lab.
+# Zrodlo: karta z 26.11 w banku Hindsight auto-evaluator-research.
+auto_evaluator_brain:
+  status: scalony-z-activity-lab (w trakcie)
+  bank_hindsight: auto-evaluator-research   # bez zmian; tylko odczyt/zapis wynikow zatwierdzonych przebiegow
+  rytm:
+    dzienny: "skan CVE, arXiv, wydan, bloga Anthropic (research.py na VPS)"
+    tygodniowy: "synteza i hipotezy w niedziele (al research --weekly, jeszcze nie zaimplementowane)"
+    miesieczny: "refleksja i propozycja nowych kierunkow; zmienia te karte dopiero po przegladzie czlowieka"
+  ewaluator:
+    kod: src/activity_lab/evals.py
+    status: niezamrozony (ten sam repo co generator); prog 0.8 nieskalibrowany, baseline 0.58
+    zasada: niezaliczony przebieg nie zapisuje do Hindsight (bramka, do wdrozenia)
+  blokery:
+    - "eksporter bez Full Disk Access (macOS) od 21.11; VPS ma dane tylko do 4.12"
+    - "synteza LLM daje tekst awaryjny (notatka z 7.12)"
+  kolejnosc:
+    - "1. swiezosc danych i eksporter (FDA, lokalnie)"
+    - "2. naprawa syntezy LLM"
+    - "3. zamrozenie i kalibracja evals"
+    - "4. bramka zapisu do Hindsight"
+    - "5. tryb --weekly"

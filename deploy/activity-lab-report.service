@@ -1,0 +1,11 @@
+[Unit]
+Description=Activity-Lab Daily Report Generation (22:00)
+After=network.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/ubuntu/activity-lab
+EnvironmentFile=-/home/ubuntu/activity-lab/.env
+ExecStart=/home/ubuntu/activity-lab/.venv/bin/python3 -m activity_lab.report --save
+StandardOutput=journal
+StandardError=journal

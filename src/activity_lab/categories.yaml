@@ -1,0 +1,64 @@
+# Mapowanie kategorii (deterministyczne). Parsowanie: prosty parser
+# dwupoziomowy (sekcja: / "  klucz: wartość") — bez zagnieżdżeń.
+# Kategorie: agentic_coding, terminal, research_web, communication,
+# media, design, other
+
+apps:
+  com.roversx.thinkterm: agentic_coding
+  ThinkTerm: agentic_coding
+  com.microsoft.VSCode: agentic_coding
+  com.microsoft.VSCode.Insiders: agentic_coding
+  com.exafunction.warp: agentic_coding
+  com.todesktop.23031376d65c469b: agentic_coding
+  com.apple.Terminal: terminal
+  com.googlecode.iterm2: terminal
+  com.github.wez.wezterm: terminal
+  WezTerm: terminal
+  com.apple.mail: communication
+  com.apple.MobileSMS: communication
+  net.whatsapp.WhatsApp: communication
+  ru.keepcoder.Telegram: communication
+  com.hnc.Discord: communication
+  com.microsoft.teams2: communication
+  com.tinyspeck.slackmacgap: communication
+  us.zoom.xos: communication
+  com.apple.Music: media
+  com.spotify.client: media
+  org.videolan.vlc: media
+  com.apple.QuickTimePlayerX: media
+  com.google.Chrome: research_web
+  com.brave.Browser: research_web
+  com.apple.Safari: research_web
+  com.figma.Desktop: design
+  com.sketch3.sketch: design
+  com.pixelmatorteam.pixelmator: design
+
+# Nazwy okien/aplikacji (gdy brak bundle-id, dopasowanie zawiera się)
+titles:
+  omp: agentic_coding
+  claude: agentic_coding
+  cursor: agentic_coding
+  thinkterm: agentic_coding
+
+# Hostname → kategoria dla zdarzeń web/screen z przeglądarki
+hosts:
+  github.com: research_web
+  stackoverflow.com: research_web
+  developer.mozilla.org: research_web
+  docs.python.org: research_web
+  news.ycombinator.com: research_web
+  arxiv.org: research_web
+  mail.google.com: communication
+  gmail.com: communication
+  web.whatsapp.com: communication
+  web.telegram.org: communication
+  discord.com: communication
+  teams.microsoft.com: communication
+  youtube.com: media
+  netflix.com: media
+  spotify.com: media
+  figma.com: design
+
+defaults:
+  browser: research_web
+  other: other
